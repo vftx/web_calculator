@@ -36,10 +36,10 @@ Every task touching backend files should list the module path and note the typin
 
 **Purpose**: Initialize repo layout and shared tooling.
 
-- [ ] T001 Create `backend/` and `frontend/` directories per plan.md
-- [ ] T002 Add project-specific ignore rules to `backend/.gitignore` (for `.venv/`) and `frontend/.gitignore` (for `dist/`)
-- [ ] T003 Create `/backend/requirements.txt` with FastAPI, uvicorn[standard], pydantic, pytest, httpx, mypy
-- [ ] T004 Initialize `/frontend` with `package.json` and Vite config placeholders (run `npm init` later)
+- [ ] T001 Create project directories `backend/` and `frontend/` at repository root
+- [ ] T002 Add project-specific ignore rules to `backend/.gitignore` (for `backend/.venv/`) and `frontend/.gitignore` (for `frontend/dist/`)
+- [ ] T003 Create backend dependency file `backend/requirements.txt` with FastAPI, uvicorn[standard], pydantic, pytest, httpx, mypy
+- [ ] T004 Initialize frontend metadata (`frontend/package.json`, `frontend/vite.config.ts`) with Vite defaults
 
 ---
 
@@ -47,10 +47,10 @@ Every task touching backend files should list the module path and note the typin
 
 **Purpose**: Install dependencies and ensure local run scripts exist.
 
-- [ ] T005 Install backend venv and dependencies (`python3 -m venv backend/.venv`, `pip install -r backend/requirements.txt`)
+- [ ] T005 Install backend virtual environment and dependencies (`backend/.venv/`, `backend/requirements.txt`)
 - [ ] T006 Add backend run script `scripts/dev-backend.sh` invoking `uvicorn backend.src.main:app --reload --port 8000`
-- [ ] T007 Initialize Vite React project files inside `frontend/` (generating `frontend/package.json`, `frontend/vite.config.ts`, `frontend/src/App.tsx`)
-- [ ] T008 Install frontend dependencies and lockfile at `frontend/package-lock.json`
+- [ ] T007 Initialize Vite React project files inside `frontend/` (`frontend/package.json`, `frontend/vite.config.ts`, `frontend/src/App.tsx`)
+- [ ] T008 Install frontend dependencies and generate lockfile `frontend/package-lock.json`
 - [ ] T009 Add frontend run script `scripts/dev-frontend.sh` running `npm run dev --prefix frontend`
 
 ---
@@ -124,7 +124,7 @@ Every task touching backend files should list the module path and note the typin
 ## Phase N: Polish & Cross-Cutting Concerns
 
 - [ ] T031 Update `specs/001-calculator-app/quickstart.md` with final command names and scripts
-- [ ] T032 [P] Add formatting/lint scripts (e.g., `npm run lint`, `python -m mypy`) to respective package configs
+- [ ] T032 [P] Add lint/test scripts to `frontend/package.json` (npm run lint/test) and a helper target in `backend/Makefile` for mypy+pytest
 
 ---
 

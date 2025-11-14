@@ -17,21 +17,30 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Language/Version**: Python 3.11+ (FastAPI backend) + React 18 (Vite) frontend  
+**Primary Dependencies**: FastAPI, Pydantic, httpx, React, Vite (list extras + justification)  
+**Storage**: [default to in-memory/file unless persistence justified]  
+**Testing**: pytest + httpx AsyncClient; React Testing Library (only when necessary)  
+**Target Platform**: Backend via uvicorn; frontend via Vite dev server/build  
+**Project Type**: Single FastAPI service + single-screen React SPA  
+**Frontend Framework**: React 18 + Vite (mandatory; document if backend-only change)  
+**Performance Goals**: [e.g., <50ms per calculation or NEEDS CLARIFICATION]  
+**Constraints**: Enforce KISS/YAGNI, single calculator screen, typed backend  
+**Scale/Scope**: [# endpoints, components, calculations supported]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- **Backend: Python 3 + FastAPI**: Identify the router module(s) inside `backend/src/api/` and the
+  helper services touched. Confirm type hints + docstrings will be added/updated.
+- **Frontend: React + Vite**: Describe the React components/hooks inside `frontend/src/` that will
+  change while preserving the single calculator screen.
+- **KISS + YAGNI**: Document the minimum viable scope, noting any deferred/stretch ideas separately.
+- **Typed & Documented Backend**: Explain how new code will satisfy typing + documentation
+  requirements (mypy configuration, docstring format, etc.).
+- **Single-Screen Calculator UX**: Confirm no new pages/routes are introduced; explain why any UI
+  addition still fits within the calculator layout.
 
 ## Project Structure
 
@@ -56,17 +65,27 @@ specs/[###-feature]/
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+# [REMOVE IF UNUSED] Option 1: Calculator app (DEFAULT)
+backend/
+├── src/
+│   ├── app.py
+│   ├── api/
+│   ├── services/
+│   └── schemas.py
+└── tests/
 
-tests/
-├── contract/
-├── integration/
-└── unit/
+frontend/
+├── src/
+│   ├── main.tsx
+│   ├── App.tsx
+│   ├── components/
+│   ├── hooks/
+│   └── tests/
+└── vite.config.ts
+
+scripts/
+├── dev-backend.sh
+└── dev-frontend.sh
 
 # [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
 backend/
@@ -79,9 +98,10 @@ backend/
 frontend/
 ├── src/
 │   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
+│   ├── pages/          # SHOULD remain a single page; list deviations here
+│   ├── services/
+│   └── state/
+└── tests/ or e2e/
 
 # [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
 api/

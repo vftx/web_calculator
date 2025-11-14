@@ -65,6 +65,14 @@
 
 [Add more user stories as needed, each with an assigned priority]
 
+> **FastAPI Alignment**: Each story must map to a single FastAPI endpoint or background task
+> that can be deployed, tested, and rolled back independently. If additional endpoints are
+> required, document why KISS/YAGNI cannot be satisfied otherwise.
+>
+> **React Alignment**: UI-oriented stories must identify the single calculator page/component
+> impacted and the minimal state/hooks they rely on. Non-React approaches or additional screens
+> require explicit approval notes.
+
 ### Edge Cases
 
 <!--
@@ -99,6 +107,38 @@
 
 - **[Entity 1]**: [What it represents, key attributes without implementation]
 - **[Entity 2]**: [What it represents, relationships to other entities]
+
+### API Contract (FastAPI)
+
+Document every endpoint or background task added by this feature.
+
+| Endpoint | Method | Request Model | Response Model | Notes |
+|----------|--------|---------------|----------------|-------|
+| `/path`  | `GET`  | `SchemaIn`    | `SchemaOut`    | [Describe success + error codes] |
+
+For each entry include:
+- Expected status codes (both success and error) and retry/timeout expectations
+- Validation and transformation enforced by Pydantic models
+- Contract tests (file names) that must fail before implementation begins
+
+### Backend Typing & Documentation
+
+For each backend module touched, specify:
+
+- Files in `backend/src/` receiving new type hints and docstrings
+- Any new Pydantic models and how they describe inputs/outputs
+- Tooling requirements (e.g., `mypy backend/src`, `pytest backend/tests`) to keep green
+
+### React Components *(if applicable)*
+
+Describe the React elements this feature introduces or touches.
+
+- **Component**: `[Name]` — responsibility, inputs (props/context), and how it remains KISS
+- **State**: `[context or hook]` — data owned, FastAPI endpoint(s) it calls, and fallback behavior
+- **Screen impact**: Confirm changes remain within the single calculator layout
+
+Clarify testing approach (e.g., React Testing Library) and how the UI maps to the API contract
+above.
 
 ## Success Criteria *(mandatory)*
 

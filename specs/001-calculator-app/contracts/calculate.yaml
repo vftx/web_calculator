@@ -1,0 +1,54 @@
+openapi: 3.0.3
+info:
+  title: Classic Calculator API
+  version: 0.1.0
+paths:
+  /calculate:
+    post:
+      summary: Perform a basic arithmetic calculation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CalculationRequest'
+      responses:
+        '200':
+          description: Calculation result or handled math error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalculationResponse'
+        '400':
+          description: Malformed payload
+components:
+  schemas:
+    CalculationRequest:
+      type: object
+      required: [a, b, op]
+      properties:
+        a:
+          type: number
+          format: float
+          description: First operand (|value| ≤ 1e9)
+        b:
+          type: number
+          format: float
+          description: Second operand (|value| ≤ 1e9)
+        op:
+          type: string
+          enum: ['+', '-', '*', '/']
+    CalculationResponse:
+      type: object
+      required: [op]
+      properties:
+        result:
+          type: number
+          nullable: true
+        message:
+          type: string
+          nullable: true
+        op:
+          type: string
+          enum: ['+', '-', '*', '/']
+      description: When result is null, message explains the error (e.g., divide by zero)

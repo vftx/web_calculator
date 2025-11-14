@@ -36,10 +36,10 @@ Every task touching backend files should list the module path and note the typin
 
 **Purpose**: Initialize repo layout and shared tooling.
 
-- [ ] T001 Create project directories `backend/` and `frontend/` at repository root
-- [ ] T002 Add project-specific ignore rules to `backend/.gitignore` (for `backend/.venv/`) and `frontend/.gitignore` (for `frontend/dist/`)
-- [ ] T003 Create backend dependency file `backend/requirements.txt` with FastAPI, uvicorn[standard], pydantic, pytest, httpx, mypy
-- [ ] T004 Initialize frontend metadata (`frontend/package.json`, `frontend/vite.config.ts`) with Vite defaults
+- [X] T001 Create project directories `backend/` and `frontend/` at repository root
+- [X] T002 Add project-specific ignore rules to `backend/.gitignore` (for `backend/.venv/`) and `frontend/.gitignore` (for `frontend/dist/`)
+- [X] T003 Create backend dependency file `backend/requirements.txt` with FastAPI, uvicorn[standard], pydantic, pytest, httpx, mypy
+- [X] T004 Initialize frontend metadata (`frontend/package.json`, `frontend/vite.config.ts`) with Vite defaults
 
 ---
 
@@ -47,11 +47,11 @@ Every task touching backend files should list the module path and note the typin
 
 **Purpose**: Install dependencies and ensure local run scripts exist.
 
-- [ ] T005 Install backend virtual environment and dependencies (`backend/.venv/`, `backend/requirements.txt`)
-- [ ] T006 Add backend run script `scripts/dev-backend.sh` invoking `uvicorn backend.src.main:app --reload --port 8000`
-- [ ] T007 Initialize Vite React project files inside `frontend/` (`frontend/package.json`, `frontend/vite.config.ts`, `frontend/src/App.tsx`)
-- [ ] T008 Install frontend dependencies and generate lockfile `frontend/package-lock.json`
-- [ ] T009 Add frontend run script `scripts/dev-frontend.sh` running `npm run dev --prefix frontend`
+- [X] T005 Install backend virtual environment and dependencies (`backend/.venv/`, `backend/requirements.txt`)
+- [X] T006 Add backend run script `scripts/dev-backend.sh` invoking `uvicorn backend.src.main:app --reload --port 8000`
+- [X] T007 Initialize Vite React project files inside `frontend/` (`frontend/package.json`, `frontend/vite.config.ts`, `frontend/src/App.tsx`)
+- [X] T008 Install frontend dependencies and generate lockfile `frontend/package-lock.json`
+- [X] T009 Add frontend run script `scripts/dev-frontend.sh` running `npm run dev --prefix frontend`
 
 ---
 
@@ -63,21 +63,21 @@ Every task touching backend files should list the module path and note the typin
 
 ### Tests for User Story 1 (CONTRACT TESTS REQUIRED) ⚠️
 
-- [ ] T010 [P] [US1] Create backend contract tests for `/calculate` success cases in `backend/tests/contract/test_calculate.py`
-- [ ] T011 [P] [US1] Add unit tests for arithmetic helpers in `backend/tests/unit/test_operations.py`
+- [X] T010 [P] [US1] Create backend contract tests for `/calculate` success cases in `backend/tests/contract/test_calculate.py`
+- [X] T011 [P] [US1] Add unit tests for arithmetic helpers in `backend/tests/unit/test_operations.py`
 
 ### Implementation for User Story 1
 
-- [ ] T012 [US1] Implement FastAPI app entrypoint `backend/src/main.py` with app factory and router include
-- [ ] T013 [US1] Create Pydantic models in `backend/src/schemas.py` for `CalculationRequest` and `CalculationResponse`
-- [ ] T014 [US1] Implement arithmetic helpers in `backend/src/services/operations.py` with type hints and docstrings
-- [ ] T015 [US1] Implement `/calculate` endpoint in `backend/src/api/calculate.py` returning JSON with result
-- [ ] T016 [US1] Configure CORS middleware in `backend/src/main.py` to allow `http://localhost:5173`
-- [ ] T017 [P] [US1] Create React component skeleton in `frontend/src/App.tsx` with form inputs and result area
-- [ ] T018 [P] [US1] Add calculator hook in `frontend/src/hooks/useCalculator.ts` to manage form state and fetch calls
-- [ ] T019 [US1] Wire submit handler in `frontend/src/App.tsx` to call backend via `fetch('http://localhost:8000/calculate')`
-- [ ] T020 [US1] Display backend `result` or error message in `frontend/src/components/ResultDisplay.tsx`
-- [ ] T021 [US1] Update `frontend/src/main.tsx` to render App component and basic styles
+- [X] T012 [US1] Implement FastAPI app entrypoint `backend/src/main.py` with app factory and router include
+- [X] T013 [US1] Create Pydantic models in `backend/src/schemas.py` for `CalculationRequest` and `CalculationResponse`
+- [X] T014 [US1] Implement arithmetic helpers in `backend/src/services/operations.py` with type hints and docstrings
+- [X] T015 [US1] Implement `/calculate` endpoint in `backend/src/api/calculate.py` returning JSON with result
+- [X] T016 [US1] Configure CORS middleware in `backend/src/main.py` to allow `http://localhost:5173`
+- [X] T017 [P] [US1] Create React component skeleton in `frontend/src/App.tsx` with form inputs and result area
+- [X] T018 [P] [US1] Add calculator hook in `frontend/src/hooks/useCalculator.ts` to manage form state and fetch calls
+- [X] T019 [US1] Wire submit handler in `frontend/src/App.tsx` to call backend via `fetch('http://localhost:8000/calculate')`
+- [X] T020 [US1] Display backend `result` or error message in `frontend/src/components/ResultDisplay.tsx`
+- [X] T021 [US1] Update `frontend/src/main.tsx` to render App component and basic styles
 
 **Checkpoint**: UI shows results for +, -, *, / within 1 second using live backend.
 
@@ -91,15 +91,15 @@ Every task touching backend files should list the module path and note the typin
 
 ### Tests for User Story 2 (CONTRACT TESTS REQUIRED) ⚠️
 
-- [ ] T022 [P] [US2] Extend contract tests with division-by-zero case in `backend/tests/contract/test_calculate.py`
-- [ ] T023 [P] [US2] Add frontend test mocking fetch errors in `frontend/src/tests/App.test.tsx`
+- [X] T022 [P] [US2] Extend contract tests with division-by-zero case in `backend/tests/contract/test_calculate.py`
+- [X] T023 [P] [US2] Add frontend test mocking fetch errors in `frontend/src/tests/App.test.tsx`
 
 ### Implementation for User Story 2
 
-- [ ] T024 [US2] Update `backend/src/api/calculate.py` to return `{result:null, message}` envelope for divide-by-zero
-- [ ] T025 [US2] Add validation in `backend/src/schemas.py` to reject unsupported operators/NaN inputs
-- [ ] T026 [US2] Add client-side validation in `frontend/src/App.tsx` to block unsupported operators before fetch
-- [ ] T027 [US2] Surface backend error `message` styling in `frontend/src/components/ResultDisplay.tsx`
+- [X] T024 [US2] Update `backend/src/api/calculate.py` to return `{result:null, message}` envelope for divide-by-zero
+- [X] T025 [US2] Add validation in `backend/src/schemas.py` to reject unsupported operators/NaN inputs
+- [X] T026 [US2] Add client-side validation in `frontend/src/App.tsx` to block unsupported operators before fetch
+- [X] T027 [US2] Surface backend error `message` styling in `frontend/src/components/ResultDisplay.tsx`
 
 **Checkpoint**: Division by zero shows friendly message; invalid inputs are blocked gracefully.
 
@@ -113,9 +113,9 @@ Every task touching backend files should list the module path and note the typin
 
 ### Implementation for User Story 3
 
-- [ ] T028 [US3] Document backend setup/run steps in `README.md` (venv, uvicorn command)
-- [ ] T029 [US3] Document frontend setup/run steps in `README.md` (npm install, npm run dev)
-- [ ] T030 [US3] Document manual calculator testing steps in `README.md` (`./README.md`) including enter values & expected results
+- [X] T028 [US3] Document backend setup/run steps in `README.md` (venv, uvicorn command)
+- [X] T029 [US3] Document frontend setup/run steps in `README.md` (npm install, npm run dev)
+- [X] T030 [US3] Document manual calculator testing steps in `README.md` (`./README.md`) including enter values & expected results
 
 **Checkpoint**: README instructions allow new dev to run both services with two commands.
 
@@ -123,8 +123,8 @@ Every task touching backend files should list the module path and note the typin
 
 ## Phase N: Polish & Cross-Cutting Concerns
 
-- [ ] T031 Update `specs/001-calculator-app/quickstart.md` with final command names and scripts
-- [ ] T032 [P] Add lint/test scripts to `frontend/package.json` (npm run lint/test) and a helper target in `backend/Makefile` for mypy+pytest
+- [X] T031 Update `specs/001-calculator-app/quickstart.md` with final command names and scripts
+- [X] T032 [P] Add lint/test scripts to `frontend/package.json` (npm run lint/test) and a helper target in `backend/Makefile` for mypy+pytest
 
 ---
 

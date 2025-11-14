@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.venv/
+venv/
+dist/
+*.egg-info/
+*.log
+
+# Node / React
+node_modules/
+build/
+frontend/dist/
+coverage/
+*.log*
+
+# Env files
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db

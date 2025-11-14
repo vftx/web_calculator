@@ -1,0 +1,23 @@
+.result-display {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #e0e0e0;
+  min-height: 4rem;
+  transition: border-color 0.2s ease;
+}
+
+.result-display--error {
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+.result-display--success {
+  border-color: #16a34a;
+  color: #14532d;
+}
+
+.result-display p {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}

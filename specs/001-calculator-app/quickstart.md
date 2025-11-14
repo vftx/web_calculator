@@ -1,29 +1,33 @@
 # Quickstart
 
 ## Prerequisites
-- Python 3.11+
-- Node.js 18+
+- Python 3.12 with `python3-venv` + `pip`
+- Node.js 18+ (WSL-compatible)
 
 ## Install dependencies
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install fastapi uvicorn[standard] pydantic pytest httpx
-cd frontend && npm install && cd ..
+# Backend
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# Frontend
+cd ../frontend
+npm install
 ```
 
 ## Run backend
 ```bash
-source .venv/bin/activate
-uvicorn backend.src.app:app --reload --port 8000
+./scripts/dev-backend.sh
 ```
 
 ## Run frontend
 ```bash
-cd frontend
-npm run dev
+./scripts/dev-frontend.sh
 ```
 
 ## Test end-to-end
 1. Visit http://localhost:5173.
-2. Enter values for `a`, `b`, and select an operator.
-3. Submit and confirm the displayed result matches backend logs.
+2. Enter values for `a`, `b`, and select an operator, then press **Calculate**.
+3. Confirm the result or inline error message matches expectations while backend logs show `/calculate` traffic.
